@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美股收盘日报 · 2026-05-22</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --red: #F05252;
+    --green: #10B981;
+    --blue: #3B82F6;
+    --purple: #8B5CF6;
+    --bg-dark: #0A0C0F;
+    --bg-card: #111318;
+    --bg-card2: #161920;
+    --border: rgba(255,255,255,0.07);
+    --text-primary: #F0F2F5;
+    --text-secondary: #9AA3AF;
+    --text-muted: #5A6370;
+    --accent-red: rgba(240,82,82,0.12);
+    --accent-green: rgba(16,185,129,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: 'Noto Sans SC', 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .masthead {
+    background: linear-gradient(180deg, #000 0%, #0A0C0F 100%);
+    border-bottom: 1px solid var(--gold);
+    padding: 0;
+  }
+  .masthead-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 48px;
+    border-bottom: 1px solid var(--border);
+  }
+  .masthead-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .masthead-date {
+    font-size: 11px;
+    color: var(--text-secondary);
+    letter-spacing: 1px;
+  }
+  .masthead-title-row {
+    text-align: center;
+    padding: 28px 48px 20px;
+  }
+  .masthead-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 52px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, #E8C97A 0%, #C9A84C 40%, #8B6914 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+  }
+  .masthead-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    margin-top: 6px;
+    text-transform: uppercase;
+  }
+  .masthead-tagline {
+    background: linear-gradient(90deg, transparent, rgba(201,168,76,0.15), transparent);
+    padding: 10px 48px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--gold-light);
+    border-top: 1px solid rgba(201,168,76,0.2);
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+  .page { padding: 40px 0; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    width: 28px; height: 28px;
+    background: var(--gold);
+    color: #000;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: 0.5px;
+  }
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+  }
+
+  /* ── HERO SUMMARY ── */
+  .hero-summary {
+    background: linear-gradient(135deg, #111318 0%, #161920 100%);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-left: 3px solid var(--gold);
+    padding: 28px 32px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-summary::before {
+    content: '总结';
+    position: absolute;
+    right: 24px; top: 16px;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.04);
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-summary p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #D4D9E0;
+    margin-bottom: 10px;
+  }
+  .hero-summary p:last-child { margin-bottom: 0; }
+  .hero-verdict {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: rgba(201,168,76,0.08);
+    border-left: 2px solid var(--gold);
+    font-size: 13px;
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ── INDEX CARDS ── */
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .index-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 16px 14px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+  .index-card:hover { border-color: rgba(201,168,76,0.3); }
+  .index-card.record {
+    border-color: rgba(201,168,76,0.4);
+    background: linear-gradient(135deg, #111318, #15120A);
+  }
+  .index-card.record::after {
+    content: '历史新高';
+    position: absolute;
+    top: 8px; right: 8px;
+    background: var(--gold);
+    color: #000;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 5px;
+    letter-spacing: 0.5px;
+  }
+  .index-name {
+    font-size: 10px;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+  .index-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .index-change {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .index-change.up { color: var(--green); }
+  .index-change.down { color: var(--red); }
+  .index-week {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ── TWO COLUMN ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 32px; }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 22px 24px;
+  }
+  .card-title {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card-title::before {
+    content: '';
+    width: 16px; height: 2px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* ── YIELD TABLE ── */
+  .yield-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .yield-row:last-child { border-bottom: none; }
+  .yield-label { font-size: 13px; color: var(--text-secondary); }
+  .yield-val {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .yield-change {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 6px;
+  }
+  .yield-change.down { color: var(--green); background: var(--accent-green); }
+  .yield-change.up { color: var(--red); background: var(--accent-red); }
+
+  /* ── COMMODITY GRID ── */
+  .commodity-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .commodity-item {
+    background: var(--bg-card2);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .commodity-name { font-size: 12px; color: var(--text-secondary); }
+  .commodity-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .commodity-pct {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .up { color: var(--green); }
+  .down { color: var(--red); }
+  .neutral { color: var(--text-secondary); }
+
+  /* ── TABLE ── */
+  .data-table { width: 100%; border-collapse: collapse; }
+  .data-table th {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid rgba(201,168,76,0.3);
+  }
+  .data-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .td-num {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+  }
+
+  /* ── STOCK MOVER ── */
+  .mover-list { display: flex; flex-direction: column; gap: 2px; }
+  .mover-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 14px;
+    background: var(--bg-card2);
+    gap: 12px;
+  }
+  .mover-ticker {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    min-width: 52px;
+    color: var(--text-primary);
+  }
+  .mover-name { font-size: 11px; color: var(--text-secondary); flex: 1; }
+  .mover-pct {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    min-width: 60px;
+    text-align: right;
+  }
+  .mover-bar-wrap { width: 60px; height: 4px; background: var(--border); }
+  .mover-bar { height: 4px; }
+  .mover-bar.up { background: var(--green); }
+  .mover-bar.down { background: var(--red); }
+
+  /* ── NVDA HIGHLIGHT ── */
+  .nvda-card {
+    background: linear-gradient(135deg, #111318, #0D1219);
+    border: 1px solid rgba(118, 85, 230, 0.3);
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .nvda-card::before {
+    content: 'NVDA';
+    position: absolute;
+    right: -10px; bottom: -20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 120px;
+    font-weight: 900;
+    color: rgba(118,85,230,0.04);
+    line-height: 1;
+  }
+  .nvda-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+  .nvda-ticker {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text-primary);
+  }
+  .nvda-price-block { text-align: right; }
+  .nvda-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .nvda-change { font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 600; }
+  .nvda-label {
+    display: inline-block;
+    background: rgba(240,82,82,0.15);
+    border: 1px solid rgba(240,82,82,0.3);
+    color: var(--red);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 3px 8px;
+    margin-bottom: 12px;
+  }
+  .earnings-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .earnings-item {
+    background: rgba(0,0,0,0.3);
+    padding: 12px 14px;
+    text-align: center;
+  }
+  .earnings-val {
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .earnings-label { font-size: 10px; color: var(--text-muted); margin-top: 2px; }
+  .earnings-beat {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 4px;
+  }
+
+  /* ── DELL HIGHLIGHT ── */
+  .dell-card {
+    background: linear-gradient(135deg, #0D1400, #111318);
+    border: 1px solid rgba(16,185,129,0.3);
+    padding: 24px 28px;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .dell-card::before {
+    content: '+15%';
+    position: absolute;
+    right: -10px; bottom: -20px;
+    font-family: 'Inter', sans-serif;
+    font-size: 100px;
+    font-weight: 900;
+    color: rgba(16,185,129,0.04);
+    line-height: 1;
+  }
+
+  /* ── MACRO EVENT ── */
+  .event-timeline { display: flex; flex-direction: column; gap: 0; }
+  .event-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .event-item:last-child { border-bottom: none; }
+  .event-time {
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    min-width: 60px;
+    padding-top: 2px;
+    text-transform: uppercase;
+  }
+  .event-content { flex: 1; }
+  .event-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 3px;
+  }
+  .event-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+
+  /* ── RISK METER ── */
+  .risk-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .risk-item {
+    background: var(--bg-card2);
+    padding: 14px 16px;
+    position: relative;
+  }
+  .risk-name { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+  .risk-level {
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .risk-bar { height: 3px; margin-top: 8px; background: var(--border); }
+  .risk-fill { height: 3px; }
+  .risk-low .risk-level, .risk-low .risk-fill { color: var(--green); background: var(--green); }
+  .risk-mid .risk-level, .risk-mid .risk-fill { color: #F59E0B; background: #F59E0B; }
+  .risk-mid-high .risk-level, .risk-mid-high .risk-fill { color: #F97316; background: #F97316; }
+  .risk-high .risk-level, .risk-high .risk-fill { color: var(--red); background: var(--red); }
+
+  /* ── SECTOR TABLE ── */
+  .sector-bar {
+    display: flex;
+    height: 6px;
+    background: var(--border);
+    overflow: hidden;
+    min-width: 80px;
+  }
+  .sector-fill { height: 6px; min-width: 2px; }
+
+  /* ── FED CARD ── */
+  .fed-highlight {
+    background: linear-gradient(135deg, #0A0C0F, #12100A);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 24px 28px;
+    position: relative;
+  }
+  .fed-big-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .fed-label { font-size: 12px; color: var(--text-secondary); }
+  .fed-sub { font-size: 13px; color: var(--text-primary); margin-top: 12px; line-height: 1.7; }
+
+  /* ── WARNING BOX ── */
+  .warning-box {
+    background: rgba(240,82,82,0.06);
+    border: 1px solid rgba(240,82,82,0.2);
+    border-left: 3px solid var(--red);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .warning-icon { color: var(--red); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .warning-text { font-size: 13px; color: #E5C5C5; line-height: 1.7; }
+  .warning-text strong { color: var(--red); }
+
+  .info-box {
+    background: rgba(16,185,129,0.05);
+    border: 1px solid rgba(16,185,129,0.2);
+    border-left: 3px solid var(--green);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .info-icon { color: var(--green); font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .info-text { font-size: 13px; color: #C5E5D5; line-height: 1.7; }
+
+  /* ── SIGNAL CARDS ── */
+  .signal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .signal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 20px 22px;
+  }
+  .signal-num {
+    font-family: 'Inter', sans-serif;
+    font-size: 36px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .signal-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+  .signal-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.7; }
+
+  /* ── EARNINGS TABLE ── */
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    letter-spacing: 0.5px;
+  }
+  .badge-beat { background: rgba(16,185,129,0.15); color: var(--green); }
+  .badge-miss { background: rgba(240,82,82,0.15); color: var(--red); }
+  .badge-warn { background: rgba(245,158,11,0.15); color: #F59E0B; }
+  .badge-new { background: rgba(201,168,76,0.15); color: var(--gold); }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 40px 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #050607;
+    border-top: 1px solid var(--gold);
+    padding: 32px 48px;
+    margin-top: 60px;
+  }
+  .footer-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .footer-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .footer-sub { font-size: 11px; color: var(--text-muted); line-height: 1.7; max-width: 360px; }
+  .footer-sources { font-size: 10px; color: var(--text-muted); text-align: right; line-height: 1.8; }
+  .footer-sources a { color: rgba(201,168,76,0.6); text-decoration: none; }
+  .footer-sources a:hover { color: var(--gold); }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .tag-red { background: rgba(240,82,82,0.15); color: var(--red); }
+  .tag-green { background: rgba(16,185,129,0.15); color: var(--green); }
+  .tag-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .tag-blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .tag-purple { background: rgba(139,92,246,0.15); color: var(--purple); }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    margin: 24px 0;
+    background: rgba(201,168,76,0.04);
+  }
+  .pull-quote p {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--gold-light);
+    line-height: 1.8;
+  }
+  .pull-quote cite { font-size: 11px; color: var(--text-muted); display: block; margin-top: 8px; font-style: normal; }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg-dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 3px; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .index-grid { grid-template-columns: repeat(4, 1fr); }
+    .earnings-grid { grid-template-columns: repeat(2, 1fr); }
+    .risk-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .masthead-title { font-size: 32px; }
+    .two-col, .three-col { grid-template-columns: 1fr; }
+    .index-grid { grid-template-columns: repeat(2, 1fr); }
+    .signal-grid { grid-template-columns: 1fr; }
+    .masthead-top, .masthead-title-row, .masthead-tagline { padding-left: 20px; padding-right: 20px; }
+    .container { padding: 0 16px; }
+  }
+
+  /* Subtle shimmer on record card */
+  @keyframes shimmer {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+  }
+  .index-card.record .index-value { animation: shimmer 3s ease-in-out infinite; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     MASTHEAD
+═══════════════════════════════════════════════ -->
+<header class="masthead">
+  <div class="masthead-top">
+    <span class="masthead-label">专业投资参考 · 每日收盘分析</span>
+    <span class="masthead-date">2026年5月22日（周五）· 纪念日长周末前最后交易日</span>
+  </div>
+  <div class="masthead-title-row">
+    <div class="masthead-title">美股收盘日报</div>
+    <div class="masthead-sub">U.S. Equity Market Daily Intelligence Report</div>
+  </div>
+  <div class="masthead-tagline">
+    道指创历史新高 · NVDA利好兑现 · DELL+15%引爆AI服务器 · 美伊和谈推动油价暴跌 · Warsh就职美联储主席
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════ -->
+<div class="container page">
+
+  <!-- ── 0. 今日总结 ── -->
+  <div class="section-header">
+    <div class="section-num">0</div>
+    <div class="section-title">今日一句话总结</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="hero-summary">
+    <p>周五美股收涨，道指以<strong style="color:var(--gold)">历史新高 50,580 点</strong>完美收官，标普500完成连续<strong style="color:var(--gold)">8周上涨</strong>（2023年12月以来最长连涨纪录）。市场在三重正面催化剂下推涨：①美伊和谈出现实质进展推动<strong style="color:var(--green)">油价本周大跌逾8%</strong>；②戴尔（DELL）AI服务器积压订单达<strong style="color:var(--green)">$430亿</strong>引爆AI基础设施板块；③软件股CRM、WDAY、ZOOM集体上涨，行情宽度扩散。</p>
+    <p>NVDA发布史上最强季报（Q1营收$81.6B、+85% YoY，Q2指引$91B），但股价"利好兑现"小跌-1.86%。Warsh就职美联储主席，市场对年底加息概率定价升至<strong style="color:var(--red)">45%</strong>。密歇根消费者信心创<strong style="color:var(--red)">历史最低44.8</strong>但市场视而不见。资金呈明显<strong style="color:var(--blue)">risk-on</strong>格局，但以AI硬件基础设施和蓝筹价值股为主导。</p>
+    <div class="hero-verdict">
+      📌 今日市场状态：<strong>道指创新高、AI服务器硬件接棒GPU领涨、NVDA卖利好、软件开始补涨、小盘跑赢、油价暴跌松绑通胀</strong>——典型的板块轮动扩散行情，整体偏多，但Warsh加息风险是中期隐患。
+    </div>
+  </div>
+
+  <!-- ── 1. 大盘表现 ── -->
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <div class="section-title">大盘表现总览</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="index-grid" style="margin-bottom:12px;">
+    <div class="index-card record">
+      <div class="index-name">道琼斯 DJI</div>
+      <div class="index-value">50,580</div>
+      <div class="index-change up">+294 pts &nbsp;+0.58%</div>
+      <div class="index-week up">周 +2.1% ↑</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">S&amp;P 500</div>
+      <div class="index-value">7,473</div>
+      <div class="index-change up">+27.75 &nbsp;+0.37%</div>
+      <div class="index-week up">周 +0.8% · 8连涨</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">纳指综合</div>
+      <div class="index-value">26,344</div>
+      <div class="index-change up">+50.87 &nbsp;+0.19%</div>
+      <div class="index-week up">周 +0.4% ↑</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">纳斯达克100 QQQ</div>
+      <div class="index-value">~470</div>
+      <div class="index-change up">~+0.2%</div>
+      <div class="index-week neutral">MACD转负，关注</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">罗素2000 IWM</div>
+      <div class="index-value">2,869</div>
+      <div class="index-change up">+25.77 &nbsp;+0.91%</div>
+      <div class="index-week up">跑赢大盘 ↑</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">SOX半导体 SMH</div>
+      <div class="index-value">~574</div>
+      <div class="index-change neutral">内部分化</div>
+      <div class="index-week neutral">高: 582 低: 569</div>
+    </div>
+    <div class="index-card">
+      <div class="index-name">VIX 恐慌指数</div>
+      <div class="index-value">16.70</div>
+      <div class="index-change down">-0.06 &nbsp;-0.36%</div>
+      <div class="index-week neutral">低位，无恐慌</div>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:8px;margin-bottom:40px;flex-wrap:wrap;">
+    <span class="tag tag-gold">道指历史新高</span>
+    <span class="tag tag-green">S&P 8连涨 · 2023最长</span>
+    <span class="tag tag-green">小盘罗素跑赢</span>
+    <span class="tag tag-red">纳指 &lt; 道指 · 轮动</span>
+    <span class="tag tag-blue">VIX低位 Risk-On</span>
+  </div>
+
+  <!-- ── 2. 盘中走势 ── -->
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <div class="section-title">盘中走势复盘</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="event-timeline" style="margin-bottom:40px;">
+    <div class="event-item">
+      <div class="event-time">盘前</div>
+      <div class="event-content">
+        <div class="event-title">DELL AI服务器积压消息+NVDA卖压持续</div>
+        <div class="event-desc">NVDA Q1 FY27已于周三收市后发布（$81.6B营收超预期），但盘前买盘明显疲弱，市场定价充分后进入"卖利好"模式。同时DELL宣布AI服务器积压订单$430亿，盘前大幅跳涨，带动HPE、SMCI、HP等AI基础设施链。</div>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-time">开盘</div>
+      <div class="event-content">
+        <div class="event-title">AI服务器链高开 · NVDA低开</div>
+        <div class="event-desc">DELL领涨S&P500，HPE +9~11%，HP +14~16%，SMCI +5%。NVDA低开延续卖压。道指在蓝筹医疗股（MRK）和科技（CSCO、CRM）的带动下稳步走高，大盘整体高开。</div>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-time">午盘</div>
+      <div class="event-content">
+        <div class="event-title">美伊和谈消息加速推涨 · 油价持续下行</div>
+        <div class="event-desc">国务卿鲁比奥表示"看到了一些好迹象"，巴基斯坦陆军参谋长赴德黑兰斡旋，WTI继续走低至$96以下。能源股（XLE）承压，但其余板块受益通胀预期改善。罗素2000午盘持续走强。</div>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-time">尾盘</div>
+      <div class="event-content">
+        <div class="event-title">道指创盘中新高50,724 · 假日前资金锁定</div>
+        <div class="event-desc">道指触及历史新高50,723.95，收盘维持50,579.70（+0.58%）。标普500确认8连涨。节前成交量正常偏低，市场平稳收盘，无重大尾盘异动。</div>
+      </div>
+    </div>
+    <div class="event-item">
+      <div class="event-time">盘后</div>
+      <div class="event-content">
+        <div class="event-title">⚠️ Intuit（INTU）盘后暴跌-13.4%</div>
+        <div class="event-desc">Q3财报超预期、指引上调，但同时宣布裁员3000人（17%），市场将其解读为AI正在加速替代SaaS人力。本周末焦点转向下周：CRM（5月27日）、DELL（5月28日）财报。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 3. 宏观环境 ── -->
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <div class="section-title">宏观环境</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- 3.1 Yields + Fed in two column -->
+  <div class="two-col" style="margin-bottom:24px;">
+    <!-- Yields -->
+    <div class="card">
+      <div class="card-title">美债收益率</div>
+      <div class="yield-row">
+        <span class="yield-label">2年期 (2Y)</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="yield-val">4.13%</span>
+          <span class="yield-change down">-bps</span>
+        </div>
+      </div>
+      <div class="yield-row">
+        <span class="yield-label">10年期 (10Y) — 关键</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="yield-val" style="color:var(--gold-light);">4.56%</span>
+          <span class="yield-change down">-2~3bps</span>
+        </div>
+      </div>
+      <div class="yield-row">
+        <span class="yield-label">30年期 (30Y)</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="yield-val">5.07%</span>
+          <span class="yield-change down">-3bps</span>
+        </div>
+      </div>
+      <div class="yield-row">
+        <span class="yield-label">2-10Y 利差</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="yield-val" style="color:var(--green);">+43bps</span>
+          <span class="yield-change down">正曲线</span>
+        </div>
+      </div>
+      <div class="yield-row">
+        <span class="yield-label">10-30Y 利差</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="yield-val">+51bps</span>
+          <span class="yield-change up">财政风险溢价</span>
+        </div>
+      </div>
+      <div style="margin-top:14px;padding:10px 12px;background:rgba(240,82,82,0.06);border-left:2px solid var(--red);font-size:12px;color:#E5C5C5;">
+        ⚠️ 10Y接近4.60%关键压力位，30Y在5%以上反映通胀溢价仍高。收益率曲线已正向化，但难言真正健康。
+      </div>
+    </div>
+
+    <!-- Fed -->
+    <div>
+      <div class="fed-highlight" style="margin-bottom:16px;">
+        <div class="card-title" style="margin-bottom:12px;">CME FedWatch · 降息/加息预期</div>
+        <div class="fed-big-num">45%</div>
+        <div class="fed-label">年底前市场定价加息25bps概率（一个月前仅1%）</div>
+        <div class="fed-sub">
+          6月FOMC：<strong style="color:var(--green)">97% 维持不变</strong><br>
+          年内降息次数：<strong style="color:var(--red)">0次</strong>（降息预期归零）<br>
+          目标利率若加息：3.75%–4.00%
+        </div>
+      </div>
+      <div class="card" style="background:linear-gradient(135deg,#0A0C0F,#12100A);border-color:rgba(201,168,76,0.2);">
+        <div class="card-title">重大事件 — Warsh就职</div>
+        <div style="font-size:13px;color:var(--text-secondary);line-height:1.8;">
+          <span class="badge badge-new">历史时刻</span><br>
+          Kevin Warsh于5月22日在<strong style="color:var(--text-primary)">白宫东厅</strong>宣誓就职第17任美联储主席——自1987年格林斯潘以来首次在白宫举行的就职典礼。<br><br>
+          Warsh历史上是<strong style="color:var(--red)">货币鹰派</strong>，已承诺Fed独立性，不会按Trump要求预设利率方向。PTJ称："Warsh不可能说服FOMC降息。"
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3.3 Commodities -->
+  <div class="card" style="margin-bottom:24px;">
+    <div class="card-title">美元 · 黄金 · 原油 · 加密货币</div>
+    <div class="commodity-grid">
+      <div class="commodity-item">
+        <div>
+          <div class="commodity-name">DXY 美元指数</div>
+          <div class="commodity-price neutral">99.32</div>
+        </div>
+        <div class="commodity-pct neutral">+0.08%</div>
+      </div>
+      <div class="commodity-item">
+        <div>
+          <div class="commodity-name">黄金 Gold</div>
+          <div class="commodity-price down">$4,523</div>
+        </div>
+        <div class="commodity-pct down">-0.42%</div>
+      </div>
+      <div class="commodity-item" style="border-left:2px solid rgba(16,185,129,0.4);">
+        <div>
+          <div class="commodity-name">WTI 原油 <span style="color:var(--green);font-size:10px;">周跌&gt;8%</span></div>
+          <div class="commodity-price down">$96.60</div>
+        </div>
+        <div class="commodity-pct down">美伊和谈↓</div>
+      </div>
+      <div class="commodity-item" style="border-left:2px solid rgba(16,185,129,0.4);">
+        <div>
+          <div class="commodity-name">Brent 原油 <span style="color:var(--green);font-size:10px;">周跌&gt;5%</span></div>
+          <div class="commodity-price down">$103.54</div>
+        </div>
+        <div class="commodity-pct down">跌向$100关口</div>
+      </div>
+      <div class="commodity-item">
+        <div>
+          <div class="commodity-name">比特币 BTC</div>
+          <div class="commodity-price down">$74,853</div>
+        </div>
+        <div class="commodity-pct down">-3.04%</div>
+      </div>
+      <div class="commodity-item">
+        <div>
+          <div class="commodity-name">以太坊 ETH</div>
+          <div class="commodity-price neutral">暂无可靠数据</div>
+        </div>
+        <div class="commodity-pct neutral">—</div>
+      </div>
+    </div>
+    <div class="pull-quote" style="margin-top:16px;margin-bottom:0;">
+      <p>油价是本周最重要的宏观变量。伊朗战争→霍尔木兹关闭→通胀飙升→Fed转鹰。现在和谈进展有望逆转这一链条，这比消费者信心创历史低更重要。</p>
+    </div>
+  </div>
+
+  <!-- 3.4 Economic Data -->
+  <div class="card" style="margin-bottom:40px;">
+    <div class="card-title">当日重要经济数据</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>数据指标</th>
+          <th>实际值</th>
+          <th>预期/前值</th>
+          <th>市场解读</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>密歇根消费者信心（5月终值）</strong></td>
+          <td class="td-num down" style="font-size:16px;">44.8</td>
+          <td class="td-num">预期 48.2 / 前值 49.8</td>
+          <td><span class="badge badge-miss">历史最低</span> 自1952年调查以来最低，连续第3月下滑，伊朗战争&amp;油价冲击驱动</td>
+        </tr>
+        <tr>
+          <td>1年期通胀预期</td>
+          <td class="td-num down">4.8%</td>
+          <td class="td-num">前值 4.7%</td>
+          <td>上升，消费者通胀预期持续走高</td>
+        </tr>
+        <tr>
+          <td>5-10年期通胀预期</td>
+          <td class="td-num down" style="color:var(--red);font-weight:700;">3.9%</td>
+          <td class="td-num">前值 3.5%</td>
+          <td><span class="badge badge-miss">大幅上升</span> 长期通胀预期脱锚风险，Fed最忌讳信号</td>
+        </tr>
+        <tr>
+          <td>初请失业金</td>
+          <td class="td-num up">209,000</td>
+          <td class="td-num">前值 212,000</td>
+          <td><span class="badge badge-beat">好于预期</span> 劳工市场仍紧</td>
+        </tr>
+        <tr>
+          <td>续请失业金</td>
+          <td class="td-num neutral">1,782,000</td>
+          <td class="td-num">前值 1,776,000</td>
+          <td>略升，整体稳健</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="warning-box" style="margin-top:16px;margin-bottom:0;">
+      <div class="warning-icon">⚡</div>
+      <div class="warning-text">消费者信心跌至<strong>历史极值44.8</strong>，但股市视而不见——这是当前最大的宏观背离。市场逻辑：若美伊和谈成功→油价下行→通胀自动修复，消费者信心滞后于资产价格。这一假设若被证伪，市场将面临双杀。</div>
+    </div>
+  </div>
+
+  <!-- ── 4. 板块表现 ── -->
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <div class="section-title">板块表现</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="card" style="margin-bottom:40px;">
+    <div class="card-title">S&amp;P 500 十一大板块排行</div>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>排名</th>
+          <th>板块</th>
+          <th>ETF</th>
+          <th>当日涨跌（估）</th>
+          <th>趋势</th>
+          <th>主要驱动</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="background:rgba(16,185,129,0.04);">
+          <td class="td-num" style="color:var(--gold);">1</td>
+          <td><strong>医疗保健</strong></td>
+          <td class="td-num" style="color:var(--text-muted);">XLV</td>
+          <td class="td-num up">+1.5~2%</td>
+          <td><span class="tag tag-green">强</span></td>
+          <td>MRK +5.64%（EU批准Keytruda + 临床数据催化）</td>
+        </tr>
+        <tr style="background:rgba(16,185,129,0.03);">
+          <td class="td-num" style="color:var(--gold);">2</td>
+          <td><strong>工业</strong></td>
+          <td class="td-num" style="color:var(--text-muted);">XLI</td>
+          <td class="td-num up">+0.8~1.2%</td>
+          <td><span class="tag tag-green">强</span></td>
+          <td>AI数据中心资本支出渗透工业链，3M等蓝筹</td>
+        </tr>
+        <tr>
+          <td class="td-num">3</td>
+          <td>金融</td>
+          <td class="td-num" style="color:var(--text-muted);">XLF</td>
+          <td class="td-num up">+0.5~0.8%</td>
+          <td><span class="tag tag-gold">稳</span></td>
+          <td>利率高位有利息差，道指蓝筹带动</td>
+        </tr>
+        <tr>
+          <td class="td-num">4</td>
+          <td>信息技术</td>
+          <td class="td-num" style="color:var(--text-muted);">XLK</td>
+          <td class="td-num up">+0.3~0.5%</td>
+          <td><span class="tag tag-gold">混合</span></td>
+          <td>DELL+15%被NVDA-1.86%部分对冲，内部严重分化</td>
+        </tr>
+        <tr>
+          <td class="td-num">5</td>
+          <td>可选消费</td>
+          <td class="td-num" style="color:var(--text-muted);">XLY</td>
+          <td class="td-num up">+0.2~0.5%</td>
+          <td><span class="tag tag-gold">稳</span></td>
+          <td>罗斯百货（ROST）Q1大幅超预期，消费降级受益</td>
+        </tr>
+        <tr style="background:rgba(240,82,82,0.03);">
+          <td class="td-num">6</td>
+          <td>通信服务</td>
+          <td class="td-num" style="color:var(--text-muted);">XLC</td>
+          <td class="td-num down">-0.5~0%</td>
+          <td><span class="tag tag-red">弱</span></td>
+          <td>Reddit下跌（META竞品推出）、中概股集体下跌（北京监管）</td>
+        </tr>
+        <tr style="background:rgba(240,82,82,0.03);">
+          <td class="td-num">7</td>
+          <td>必需消费</td>
+          <td class="td-num" style="color:var(--text-muted);">XLP</td>
+          <td class="td-num down">-0.5~0%</td>
+          <td><span class="tag tag-red">弱</span></td>
+          <td>沃尔玛-0.82%，消费者信心创历史新低压制</td>
+        </tr>
+        <tr style="background:rgba(240,82,82,0.05);">
+          <td class="td-num">8</td>
+          <td><strong>能源</strong></td>
+          <td class="td-num" style="color:var(--text-muted);">XLE</td>
+          <td class="td-num down" style="font-weight:700;">-1~2%</td>
+          <td><span class="tag tag-red">本周最弱</span></td>
+          <td>油价暴跌（WTI周跌>8%）·和谈进展令能源股承压</td>
+        </tr>
+        <tr>
+          <td class="td-num">9</td>
+          <td>公用事业</td>
+          <td class="td-num" style="color:var(--text-muted);">XLU</td>
+          <td class="td-num neutral">暂无</td>
+          <td><span class="tag tag-gold">关注</span></td>
+          <td>AI数据中心电力需求长期叙事支撑</td>
+        </tr>
+        <tr>
+          <td class="td-num">—</td>
+          <td>材料 / 房地产</td>
+          <td class="td-num" style="color:var(--text-muted);">XLB/XLRE</td>
+          <td class="td-num neutral">暂无可靠数据</td>
+          <td><span class="tag tag-gold">中性</span></td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── 8. 重点个股 ── -->
+  <div class="section-header">
+    <div class="section-num">8</div>
+    <div class="section-title">重点个股新闻与异动</div>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- NVDA Feature Card -->
+  <div class="nvda-card">
+    <div class="nvda-label">SELL THE NEWS · 利好兑现</div>
+    <div class="nvda-header">
+      <div>
+        <div class="nvda-ticker">NVDA</div>
+        <div style="font-size:12px;color:var(--text-secondary);">NVIDIA Corporation</div>
+      </div>
+      <div class="nvda-price-block">
+        <div class="nvda-price">~$214</div>
+        <div class="nvda-change down">-1.86%</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;line-height:1.7;">
+      Q1 FY2027史上最强季报——数据中心营收同比+92%，每股盈利$1.87大幅超预期——但股价"利好兑现"小幅下跌。<strong style="color:var(--text-primary)">$800亿回购</strong>+股息从$0.01/季飙升至<strong style="color:var(--text-primary)">$0.25/季</strong>，市场反应平淡说明预期已完全定价。
+    </div>
+    <div class="earnings-grid">
+      <div class="earnings-item">
+        <div class="earnings-val">$81.6B</div>
+        <div class="earnings-label">Q1 FY27 营收</div>
+        <div class="earnings-beat">↑ 超预期$79.2B</div>
+      </div>
+      <div class="earnings-item">
+        <div class="earnings-val">+85%</div>
+        <div class="earnings-label">同比增长</div>
+        <div class="earnings-beat">↑ +20% QoQ</div>
+      </div>
+      <div class="earnings-item">
+        <div class="earnings-val">$1.87</div>
+        <div class="earnings-label">EPS（调整后）</div>
+        <div class="earnings-beat">↑ 超预期$1.78</div>
+      </div>
+      <div class="earnings-item">
+        <div class="earnings-val">$91B</div>
+        <div class="earnings-label">Q2 FY27 指引</div>
+        <div class="earnings-beat">↑↑ 超预期$86.8B</div>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+      <span class="tag tag-purple">Data Center $75.2B (+92% YoY)</span>
+      <span class="tag tag-blue">毛利率 75.0%</span>
+      <span class="tag tag-gold">$800亿回购</span>
+      <span class="tag tag-gold">股息 $0.25/季</span>
+      <span class="tag tag-red">股价 -1.86% · 卖利好</span>
+    </div>
+  </div>
+
+  <!-- DELL Feature Card -->
+  <div class="dell-card">
+    <div style="display:inline-block;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:var(--green);font-size:10px;font-weight:700;letter-spacing:1.5px;padding:3px 8px;margin-bottom:12px;">本日最大惊喜 · AI FACTORY</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+      <div>
+        <div style="font-family:'Inter',sans-serif;font-size:32px;font-weight:900;color:var(--text-primary);">DELL</div>
+        <div style="font-size:12px;color:var(--text-secondary);">Dell Technologies</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Inter',sans-serif;font-size:28px;font-weight:700;color:var(--text-primary);">$290.55</div>
+        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--green);">+15%+ 🚀</div>
+        <div style="font-size:11px;color:var(--text-secondary);">前收 $252.80 · 新高 $291.17</div>
+      </div>
+    </div>
+    <div style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.7;">
+      Dell World 2026大会（5月19-21日）披露AI服务器积压订单<strong style="color:var(--green);">$430亿</strong>，FY2027全年AI营收指引<strong style="color:var(--green);">$500亿</strong>，大幅超出市场预期。多家大行将目标价上调至<strong style="color:var(--text-primary);">$320-$340</strong>（Evercore ISI、巴克莱升级）。DELL的大涨同时引爆 HPE +10%、HP +14%、SMCI +5%，验证AI实物需求的服务器基础设施投资主线不是叙事泡沫。
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="background:rgba(0,0,0,0.3);padding:10px 12px;text-align:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--green);">$430亿</div>
+        <div style="font-size:10px;color:var(--text-muted);">AI服务器积压订单</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);padding:10px 12px;text-align:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--green);">$500亿</div>
+        <div style="font-size:10px;color:var(--text-muted);">FY27全年AI营收指引</div>
+      </div>
+      <div style="background:rgba(0,0,0,0.3);padding:10px 12px;text-align:center;">
+        <div style="font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:var(--green);">$320-340</div>
+        <div style="font-size:10px;color:var(--text-muted);">大行新目标价</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mag7 + other movers two col -->
+  <div class="two-col" style="margin-top:24px;">
+    <!-- Gainers -->
+    <div class="card">
+      <div class="card-title">今日重点涨幅</div>
+      <div class="mover-list">
+        <div class="mover-item">
+          <div class="mover-ticker">DELL</div>
+          <div class="mover-name">AI服务器积压$430亿 · Dell World</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:100%;"></div></div>
+          </div>
+          <div class="mover-pct up">+15%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">HP</div>
+          <div class="mover-name">AI基础设施链联动</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:95%;"></div></div>
+          </div>
+          <div class="mover-pct up">+14%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">EL</div>
+          <div class="mover-name">放弃Puig合并·资本纪律</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:65%;"></div></div>
+          </div>
+          <div class="mover-pct up">+10%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">HPE</div>
+          <div class="mover-name">AI基础设施链联动</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:65%;"></div></div>
+          </div>
+          <div class="mover-pct up">+10%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">MRK</div>
+          <div class="mover-name">EU Keytruda批准 + 临床数据</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:37%;"></div></div>
+          </div>
+          <div class="mover-pct up">+5.64%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">SMCI</div>
+          <div class="mover-name">AI服务器链联动</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:32%;"></div></div>
+          </div>
+          <div class="mover-pct up">+5%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">ROST</div>
+          <div class="mover-name">Q1营收$60.1B大幅超预期</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:28%;"></div></div>
+          </div>
+          <div class="mover-pct up">大涨</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">CRM</div>
+          <div class="mover-name">财报前情绪·Agentforce ARR超$29亿</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:14%;"></div></div>
+          </div>
+          <div class="mover-pct up">+2.23%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">CSCO</div>
+          <div class="mover-name">AI数据中心网络需求联动</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar up" style="width:13%;"></div></div>
+          </div>
+          <div class="mover-pct up">+2.01%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Losers -->
+    <div class="card">
+      <div class="card-title">今日重点跌幅</div>
+      <div class="mover-list">
+        <div class="mover-item" style="background:rgba(240,82,82,0.05);">
+          <div class="mover-ticker">INTU</div>
+          <div class="mover-name">裁员17%(3000人)·AI重构SaaS ⚠️盘后-13%</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:100%;"></div></div>
+          </div>
+          <div class="mover-pct down">-3.95%/-13.4%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">NVDA</div>
+          <div class="mover-name">Q1 FY27超预期 但"利好兑现"</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:25%;"></div></div>
+          </div>
+          <div class="mover-pct down">-1.86%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">中概股</div>
+          <div class="mover-name">BABA/PDD/BIDU·北京监管收紧</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:30%;"></div></div>
+          </div>
+          <div class="mover-pct down">集体跌</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">WMT</div>
+          <div class="mover-name">必需消费 · 消费信心拖累</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:10%;"></div></div>
+          </div>
+          <div class="mover-pct down">-0.82%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">AMZN</div>
+          <div class="mover-name">无重大新闻 · 整体板块压力</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:9%;"></div></div>
+          </div>
+          <div class="mover-pct down">-0.71%</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">RDDT</div>
+          <div class="mover-name">META推出竞争产品</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:20%;"></div></div>
+          </div>
+          <div class="mover-pct down">跌</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">UBER</div>
+          <div class="mover-name">探索收购Delivery Hero·整合担忧</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:18%;"></div></div>
+          </div>
+          <div class="mover-pct down">跌</div>
+        </div>
+        <div class="mover-item">
+          <div class="mover-ticker">能源股</div>
+          <div class="mover-name">XLE·油价暴跌压制整板</div>
+          <div>
+            <div class="mover-bar-wrap"><div class="mover-bar down" style="width:22%;"></div></div>
+          </div>
+          <div class="mover-pct down">板块跌</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTU Warning -->
+  <div class="warning-box" style="margin-top:16px;">
+    <div class="warning-icon">⚠️</div>
+    <div class="warning-text">
+      <strong>INTU警示信号：</strong> 财报超预期+指引上调，却因AI裁员17%盘后暴跌-13.4%。这不是个股问题，而是市场在测试一个更广泛的叙事——<strong>"AI是否正在加速消灭SaaS人力岗位？"</strong> 若CRM（5月27日）、NOW、ADBE等软件公司也出现类似裁员，整个SaaS估值体系面临重估风险。请重点关注下周CRM财报。
+    </div>
+  </div>
+
+  <!-- ── 9. 财报 ── -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">9</div>
+    <div class="section-title">财报日历与解读</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="card-title">本周已公布财报</div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>公司</th>
+            <th>营收 vs 预期</th>
+            <th>EPS vs 预期</th>
+            <th>股价反应</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>NVDA</strong><br><span style="color:var(--text-muted);font-size:11px;">Q1 FY27</span></td>
+            <td class="td-num up">$81.6B<br><span style="font-size:11px;">预期$79.2B</span></td>
+            <td class="td-num up">$1.87<br><span style="font-size:11px;">预期$1.78</span></td>
+            <td class="td-num down">-1.86%<br><span class="badge badge-warn">卖利好</span></td>
+          </tr>
+          <tr>
+            <td><strong>INTU</strong><br><span style="color:var(--text-muted);font-size:11px;">Q3 FY26</span></td>
+            <td class="td-num neutral">$8.56B<br><span style="font-size:11px;">略低于预期</span></td>
+            <td class="td-num up">$12.80<br><span style="font-size:11px;">超预期</span></td>
+            <td class="td-num down">-3.95%/-13.4%<br><span class="badge badge-miss">裁员17%</span></td>
+          </tr>
+          <tr>
+            <td><strong>WDAY</strong><br><span style="color:var(--text-muted);font-size:11px;">Q1 FY27</span></td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">上涨<br><span class="badge badge-beat">Beat</span></td>
+          </tr>
+          <tr>
+            <td><strong>ZM</strong><br><span style="color:var(--text-muted);font-size:11px;">Q1 FY27</span></td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">超预期+上调</td>
+            <td class="td-num up">大涨<br><span class="badge badge-beat">Beat+Raise</span></td>
+          </tr>
+          <tr>
+            <td><strong>MRK</strong><br><span style="color:var(--text-muted);font-size:11px;">Q1 FY26</span></td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">+5.64%<br><span class="badge badge-beat">Keytruda</span></td>
+          </tr>
+          <tr>
+            <td><strong>ROST</strong><br><span style="color:var(--text-muted);font-size:11px;">Q1 FY27</span></td>
+            <td class="td-num up">$6.01B<br><span style="font-size:11px;">预期$5.61B</span></td>
+            <td class="td-num up">超预期</td>
+            <td class="td-num up">大涨<br><span class="badge badge-beat">消费降级</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,#0A0C0F,#111318);">
+      <div class="card-title">下周重点财报日历</div>
+      <div style="font-size:11px;color:var(--text-muted);margin-bottom:14px;">⚠️ 5月25日（周一）Memorial Day 市场休市</div>
+      <div class="event-timeline">
+        <div class="event-item">
+          <div class="event-time">5月27日<br>周三收后</div>
+          <div class="event-content">
+            <div class="event-title" style="color:var(--gold-light);font-size:15px;">CRM · Salesforce</div>
+            <div class="event-desc">关注：Agentforce ARR（已超$29亿，同比+200%+）、AI Agent企业采用率、订阅数据、RPO增长。<br><strong style="color:var(--red);">风险：INTU裁员预示AI替代SaaS？若CRM显示类似趋势，软件板块估值面临重压。</strong></div>
+          </div>
+        </div>
+        <div class="event-item">
+          <div class="event-time">5月28日<br>周四盘前</div>
+          <div class="event-content">
+            <div class="event-title" style="color:var(--gold-light);font-size:15px;">DELL · Dell Technologies</div>
+            <div class="event-desc">关注：AI服务器实际出货量 vs $430亿积压指引、毛利率、Q2指引。<br><strong style="color:var(--red);">高风险：已提前大涨+15%，期望值极高，若miss则"二次卖利好"风险明显。</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 11. 板块轮动 ── -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">11</div>
+    <div class="section-title">板块轮动判断</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="three-col">
+    <div class="card" style="border-color:rgba(16,185,129,0.3);">
+      <div class="card-title" style="color:var(--green);">资金流入</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="info-box" style="margin-bottom:0;">
+          <div class="info-icon">▲</div>
+          <div class="info-text"><strong>AI服务器/Factory</strong><br>DELL、HPE、HP、SMCI — 实物需求确认</div>
+        </div>
+        <div class="info-box" style="margin-bottom:0;">
+          <div class="info-icon">▲</div>
+          <div class="info-text"><strong>医疗保健</strong><br>MRK个股催化，防御性配置</div>
+        </div>
+        <div class="info-box" style="margin-bottom:0;">
+          <div class="info-icon">▲</div>
+          <div class="info-text"><strong>AI软件补涨</strong><br>CRM、WDAY、ZOOM — 开始修复</div>
+        </div>
+        <div class="info-box" style="margin-bottom:0;">
+          <div class="info-icon">▲</div>
+          <div class="info-text"><strong>量子计算</strong><br>$20亿政府拨款催化IONQ、QBTS等</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="border-color:rgba(240,82,82,0.3);">
+      <div class="card-title" style="color:var(--red);">资金流出</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div class="warning-box" style="margin-bottom:0;">
+          <div class="warning-icon">▼</div>
+          <div class="warning-text"><strong>NVDA / GPU</strong><br>短线卖利好，从GPU向AI Factory轮动</div>
+        </div>
+        <div class="warning-box" style="margin-bottom:0;">
+          <div class="warning-icon">▼</div>
+          <div class="warning-text"><strong>能源股</strong><br>XLE — 油价暴跌，WTI周跌>8%</div>
+        </div>
+        <div class="warning-box" style="margin-bottom:0;">
+          <div class="warning-icon">▼</div>
+          <div class="warning-text"><strong>中概股</strong><br>BABA、PDD、BIDU — 北京监管收紧</div>
+        </div>
+        <div class="warning-box" style="margin-bottom:0;">
+          <div class="warning-icon">▼</div>
+          <div class="warning-text"><strong>SaaS/INTU型</strong><br>AI裁员焦虑蔓延风险</div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">当前阶段判断</div>
+      <div style="text-align:center;padding:16px 0;">
+        <div style="font-family:'Noto Serif SC',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:8px;">板块轮动扩散</div>
+        <div style="font-size:12px;color:var(--text-secondary);line-height:1.8;">
+          GPU→AI Factory→软件的<br>依次轮动正在加速<br><br>
+          <span style="color:var(--green);">✓</span> 道指和小盘均参与<br>
+          <span style="color:var(--green);">✓</span> 软件开始补涨<br>
+          <span style="color:var(--gold);">⚡</span> 半导体内部分化<br>
+          <span style="color:var(--red);">✗</span> McClellan低于零<br>
+          <span style="color:var(--red);">✗</span> 加息预期45%上升
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 14. 风险提示 ── -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">14</div>
+    <div class="section-title">风险提示</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="risk-grid" style="margin-bottom:24px;">
+    <div class="risk-item risk-high">
+      <div class="risk-name">地缘风险（伊朗战争）</div>
+      <div class="risk-level">高</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:100%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">和谈随时可能破裂→油价飙升→通胀复发</div>
+    </div>
+    <div class="risk-item risk-mid-high">
+      <div class="risk-name">宏观利率（加息风险）</div>
+      <div class="risk-level">中高</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:75%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">Warsh鹰派 · 加息概率升至45% · CPI 3.8%</div>
+    </div>
+    <div class="risk-item risk-mid-high">
+      <div class="risk-name">财报风险（CRM/DELL）</div>
+      <div class="risk-level">中高</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:75%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">期望极高 · DELL已提前+15%</div>
+    </div>
+    <div class="risk-item risk-mid-high">
+      <div class="risk-name">AI拥挤度（NVDA/GPU）</div>
+      <div class="risk-level">中高</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:70%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">利好已完全定价 · 卖利好信号出现</div>
+    </div>
+    <div class="risk-item risk-mid">
+      <div class="risk-name">市场宽度（内部健康）</div>
+      <div class="risk-level">中</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:50%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">McClellan自5月11日持续低于零</div>
+    </div>
+    <div class="risk-item risk-mid">
+      <div class="risk-name">消费者信心（实体经济）</div>
+      <div class="risk-level">中</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:50%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">历史最低44.8 · 与股市严重背离</div>
+    </div>
+    <div class="risk-item risk-mid">
+      <div class="risk-name">技术面（超买）</div>
+      <div class="risk-level">中</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:50%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">QQQ布林上轨·MACD转负·RSI>70</div>
+    </div>
+    <div class="risk-item risk-low">
+      <div class="risk-name">流动性（假日周）</div>
+      <div class="risk-level">低-中</div>
+      <div class="risk-bar"><div class="risk-fill" style="width:30%;"></div></div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:6px;">纪念日成交量偏低 · 波动可能放大</div>
+    </div>
+  </div>
+
+  <!-- ── 15. 最终结论 ── -->
+  <div class="section-header" style="margin-top:48px;">
+    <div class="section-num">15</div>
+    <div class="section-title">最终结论与明日5大信号</div>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="card" style="margin-bottom:16px;border-color:rgba(201,168,76,0.3);">
+        <div class="card-title">今日市场结论</div>
+        <div style="font-size:14px;color:var(--text-secondary);line-height:1.9;">
+          道指以<strong style="color:var(--gold);">历史新高50,580点</strong>收官，标普500完成创纪录的8连涨，展示了强劲的多头韧性。三重逻辑驱动：①美伊和谈推动油价暴跌（WTI周跌>8%），通胀最大压力缓解；②Dell AI服务器积压$430亿验证AI资本支出实物落地；③软件股CRM、WDAY、ZOOM补涨说明行情宽度扩散。但Warsh就职+加息概率升至45%+消费者信心历史新低44.8，是市场无法长期忽视的宏观压力。
+        </div>
+        <div style="margin-top:16px;padding:14px;background:rgba(201,168,76,0.06);border:1px solid rgba(201,168,76,0.2);text-align:center;">
+          <div style="font-family:'Noto Serif SC',serif;font-size:18px;font-weight:700;color:var(--gold);">板块轮动</div>
+          <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">GPU → AI Factory → 软件 · 宽度扩散中</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 Signals -->
+    <div class="signal-grid">
+      <div class="signal-card">
+        <div class="signal-num">01</div>
+        <div class="signal-title">CRM 5月27日财报</div>
+        <div class="signal-desc">Agentforce ARR增速 · AI Agent企业渗透 · 超预期→软件板块补涨；不及预期→INTU式SaaS杀估值风险蔓延</div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-num">02</div>
+        <div class="signal-title">美伊和谈进展</div>
+        <div class="signal-desc">和谈成功→WTI跌穿$90→通胀大幅缓解→成长股大涨；和谈破裂→油价暴涨→加息确定→大盘急跌</div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-num">03</div>
+        <div class="signal-title">DELL 5月28日财报</div>
+        <div class="signal-desc">验证$430亿积压能否落地 · 高期望值 · miss风险 = "二次卖利好"。影响HPE、SMCI、ANET整条AI服务器链</div>
+      </div>
+      <div class="signal-card">
+        <div class="signal-num">04</div>
+        <div class="signal-title">Warsh首次政策表态</div>
+        <div class="signal-desc">新任Fed主席就职后首个重要讲话 · 鹰鸽程度直接定义2026下半年利率方向 · 成长股估值核心变量</div>
+      </div>
+      <div class="signal-card" style="grid-column:span 2;">
+        <div class="signal-num">05</div>
+        <div class="signal-title">QQQ/SMH能否守住20日均线（~460/555）</div>
+        <div class="signal-desc">5月26日（周二）节后第一个交易日 · 低流动性 · 地缘事件若冲击导致跌破均线，警示高位调整开始。MACD已转负，RSI偏高，需要价格稳健守住均线确认趋势延续。</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-title">美股收盘日报</div>
+      <div class="footer-sub">
+        本报告基于公开信息整理，仅供投资参考，不构成任何投资建议。所有投资决策风险自负。标注"估算"处因实时数据访问限制由多来源推算，请以 Bloomberg、Yahoo Finance、CNBC 等权威平台实时数据为准。<br><br>
+        报告生成：2026-05-24（北京时间）· 覆盖交易日：2026-05-22
+      </div>
+    </div>
+    <div class="footer-sources">
+      主要来源<br>
+      <a href="https://finance.yahoo.com/markets/live/stock-market-today-sp-500-notches-longest-weekly-win-streak-since-2023-dow-climbs-to-record-high-223454966.html">Yahoo Finance · S&P 500 Weekly Recap</a><br>
+      <a href="https://sherwood.news/markets/market-wrap-2026-05-22-sp500-qqq/">Sherwood News · Market Wrap 05-22</a><br>
+      <a href="https://247wallst.com/investing/2026/05/22/dell-surges-15-leading-ai-server-rally-hpe-pops-9-super-micro-rises-5-ahead-of-earnings-catalyst/">247wallst · Dell HPE AI Server Rally</a><br>
+      <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000051/q1fy27pr.htm">SEC · NVDA Q1 FY27 Form 8-K</a><br>
+      <a href="https://www.cnbc.com/2026/05/22/trump-kevin-warsh-fed-chair-interest-rates.html">CNBC · Kevin Warsh Fed Chair</a><br>
+      <a href="https://www.cnn.com/2026/05/22/economy/consumer-sentiment-final-may">CNN · Consumer Sentiment May</a><br>
+      <a href="https://www.cnbc.com/2026/05/22/oil-prices-today-trump-iran-strait-of-hormuz-uranium-.html">CNBC · Oil Prices Iran Peace Talks</a><br>
+      <a href="https://seekingalpha.com/news/4595476-intuit-stock-slides-following-q3-earnings-beat-guidance-boost-and-workforce-cuts">Seeking Alpha · Intuit Layoffs</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
